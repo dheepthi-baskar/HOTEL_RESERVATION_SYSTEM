@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Holiday Home Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Roboto', sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .hero-section {
+      height: 70vh;
+      background: url('bg1.jpg') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: left;
+      padding: 0 30px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero-section h1 {
+      z-index: 2;
+      font-size: 40px;
+      max-width: 700px;
+    }
+
+    .booking-section {
+      padding: 40px;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .booking-section h2 {
+      font-size: 28px;
+      color: #222;
+    }
+
+    .search-bar {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      max-width: 850px;
+      width: 100%;
+    }
+
+    .search-bar input,
+    .search-bar select {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+      width: 180px;
+    }
+
+    .search-bar button {
+      background-color: #0071c2;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .search-bar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .search-bar input,
+      .search-bar select {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+
+    .about-section {
+      background: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .about-section h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      max-width: 800px;
+      margin: auto;
+      color: #555;
+      font-size: 18px;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 40px;
+      gap: 30px;
+    }
+
+    .highlight-box {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 280px;
+      transition: transform 0.3s;
+    }
+
+    .highlight-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .highlight-box h3 {
+      color: #003366;
+      margin-bottom: 15px;
+    }
+
+    .highlight-box p {
+      font-size: 15px;
+      color: #666;
+    }
+
+    footer {
+      background-color: #003366;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <h1>"Live the dream in a holiday home"</h1>
+</section>
+
+<!-- BOOKING SECTION -->
+<section class="booking-section">
+  <h2>Book Your Holiday Home</h2>
+  <div class="search-bar">
+    <input type="text" id="location-input" placeholder="Where are you going?" required>
+    <input type="date" id="checkin-date" placeholder="Check-in">
+    <input type="date" id="checkout-date" placeholder="Check-out">
+    <select id="guests">
+      <option value="2 adults, 1 room">2 adults · 1 room</option>
+      <option value="1 adult, 1 room">1 adult · 1 room</option>
+      <option value="2 adults, 1 child, 1 room">2 adults · 1 child · 1 room</option>
+    </select>
+    <button onclick="searchLocation()">Search</button>
+  </div>
+  
+</section>
+
+<header>
+  <h1>About Our Hotel</h1>
+  <p>Your Comfort, Our Priority</p>
+</header>
+
+<div class="about-section">
+  <h1>Welcome to Blooms Residency</h1>
+  <p>
+    At Blooms Residency, we believe that luxury and comfort go hand in hand. Located in prime tourist destinations,
+    we offer our guests a delightful experience with top-notch amenities and excellent service. Whether you're
+    traveling for leisure or business, our hotel ensures you feel right at home while enjoying the beauty around you.
+  </p>
+
+  <div class="highlights">
+    <div class="highlight-box">
+      <h3>Our Mission</h3>
+      <p>
+        To provide a world-class stay experience by combining premium comfort with unmatched hospitality.
+      </p>
+    </div>
+
+    <div class="highlight-box">
+      <h3>Our Vision</h3>
+      <p>
+        To be the most preferred hotel brand known for our guest-first approach and sustainability.
+      </p>
+    </div>
+
+    <div class="highlight-box">
+      <h3>Why Choose Us</h3>
+      <p>
+        Prime locations, 24/7 customer support, luxurious amenities, easy booking, and affordable pricing.
+      </p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Blooms Residency. All Rights Reserved.
+</footer>
+<script src="navbar.js"></script>
+<script>
+  function searchLocation() {
+      const location = document.getElementById("location-input").value.trim();
+      const checkin = document.getElementById("checkin-date").value;
+      const checkout = document.getElementById("checkout-date").value;
+      const guests = document.getElementById("guests").value;
+  
+      if (location === "") {
+        alert("Please enter a location.");
+        return;
+      }
+  
+      // Redirect to location page with query parameters
+      window.location.href = `location.html?place=${encodeURIComponent(location)}&checkin=${checkin}&checkout=${checkout}&guests=${encodeURIComponent(guests)}`;
+    }
+</script>
+
+</body>
+</html>

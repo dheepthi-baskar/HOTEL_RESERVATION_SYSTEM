@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed – Blooms Residency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0f1e 0%, #1a2540 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #f0c040;
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #c8960c, #f0c040);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 20px;
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .card > p {
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .details {
+      background: rgba(240,192,64,0.08);
+      border: 1px solid rgba(240,192,64,0.25);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .details p {
+      color: #ccc;
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .details p:last-child { border-bottom: none; }
+    .details span { color: #fff; font-weight: 600; }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 32px;
+      background: linear-gradient(135deg, #c8960c, #f0c040);
+      color: #1a1a2e;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.88; }
+  </style>
+</head>
+<body>
+
+  <div class="brand">✦ Blooms Residency</div>
+
+  <div class="card">
+    <div class="success-icon">✓</div>
+    <h2>Booking Confirmed!</h2>
+    <p>Thank you for your reservation. Your payment was successful.</p>
+
+    <div class="details">
+      <p>Room <span id="room-name"></span></p>
+      <p>Amount Paid <span>₹<span id="amount"></span></span></p>
+      <p>Transaction ID <span id="transaction-id"></span></p>
+    </div>
+
+    <a href="home.html" class="btn">Return to Home</a>
+  </div>
+
+  <script>
+    const p = new URLSearchParams(window.location.search);
+    document.getElementById("room-name").textContent = p.get('room') || "Not Specified";
+    document.getElementById("amount").textContent = p.get('amount') || "0";
+    document.getElementById("transaction-id").textContent = p.get('transaction_id') || "Not Available";
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locations – Blooms Residency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url('bg11.avif') center/cover no-repeat fixed;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 30, 0.55);
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    /* handled by navbar.html */
+
+    .page-header {
+      position: relative;
+      text-align: center;
+      padding: 110px 20px 40px;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 2.4rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+
+    .page-header p { color: rgba(255,255,255,0.65); margin-top: 8px; font-size: 15px; }
+
+    .locations-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      padding: 0 28px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .location-card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .location-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+
+    .location-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .location-info { padding: 16px 18px 20px; }
+
+    .location-info h2 {
+      font-family: 'Playfair Display', serif;
+      color: #f0c040;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .location-info p { color: rgba(255,255,255,0.65); font-size: 13px; line-height: 1.5; }
+
+    .explore-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #f0c040;
+      border: 1px solid rgba(240,192,64,0.4);
+      border-radius: 20px;
+      padding: 3px 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+  <div class="page-header">
+    <h1>Our Hotel Locations</h1>
+    <p>Find us across India's most vibrant cities</p>
+  </div>
+
+  <div class="locations-grid">
+    <div class="location-card" onclick="redirectToRooms('Chennai')">
+      <img src="loc1.jpg" alt="Chennai">
+      <div class="location-info">
+        <h2>Chennai</h2>
+        <p>Experience the culture and coastline of Tamil Nadu's capital city.</p>
+        <span class="explore-tag">Explore Rooms →</span>
+      </div>
+    </div>
+    <div class="location-card" onclick="redirectToRooms('Coimbatore')">
+      <img src="loc2.jpg" alt="Coimbatore">
+      <div class="location-info">
+        <h2>Coimbatore</h2>
+        <p>A peaceful getaway surrounded by nature and hills.</p>
+        <span class="explore-tag">Explore Rooms →</span>
+      </div>
+    </div>
+    <div class="location-card" onclick="redirectToRooms('Ooty')">
+      <img src="loc3.jpg" alt="Ooty">
+      <div class="location-info">
+        <h2>Ooty</h2>
+        <p>Enjoy the cool breeze and tea estates of the Queen of Hills.</p>
+        <span class="explore-tag">Explore Rooms →</span>
+      </div>
+    </div>
+    <div class="location-card" onclick="redirectToRooms('Bangalore')">
+      <img src="loc4.jpg" alt="Bangalore">
+      <div class="location-info">
+        <h2>Bangalore</h2>
+        <p>The IT capital with a vibrant lifestyle and nightlife.</p>
+        <span class="explore-tag">Explore Rooms →</span>
+      </div>
+    </div>
+    <div class="location-card" onclick="redirectToRooms('Hyderabad')">
+      <img src="loc5.jpg" alt="Hyderabad">
+      <div class="location-info">
+        <h2>Hyderabad</h2>
+        <p>Where royal heritage meets modern business hubs.</p>
+        <span class="explore-tag">Explore Rooms →</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="navbar.js"></script>
+  <script>
+    function redirectToRooms(place) {
+      window.location.href = `room.html?place=${encodeURIComponent(place)}`;
+    }
+  </script>
+
+</body>
+</html>

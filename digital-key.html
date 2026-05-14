@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Key – Blooms Residency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url('bg7.jpg') center/cover no-repeat fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      padding-top: 100px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 30, 0.65);
+    }
+
+    .brand {
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #f0c040;
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .key-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .form-group { margin-bottom: 18px; text-align: left; }
+
+    label {
+      display: block;
+      color: #ccc;
+      font-size: 13px;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input::placeholder { color: rgba(255,255,255,0.4); }
+    input:focus { border-color: #f0c040; }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #c8960c, #f0c040);
+      color: #1a1a2e;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.88; }
+
+    .key-box {
+      margin-top: 24px;
+      padding: 18px;
+      background: rgba(240,192,64,0.1);
+      border: 1px solid rgba(240,192,64,0.35);
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #f0c040;
+      letter-spacing: 4px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+  <div class="brand">✦ Blooms Residency</div>
+
+  <div class="card">
+    <div class="key-icon">🗝️</div>
+    <h2>Emergency Digital Key</h2>
+    <p>Enter your booking reference to generate an emergency access key.</p>
+
+    <form action="digital-key.php" method="POST">
+      <div class="form-group">
+        <label>Booking Reference</label>
+        <input type="text" name="booking_ref" placeholder="e.g. BK-20240001" required>
+      </div>
+      <button type="submit" class="btn">Generate Key</button>
+    </form>
+
+    <div id="generated-key" class="key-box"></div>
+  </div>
+
+<script src="navbar.js"></script>
+</body>
+</html>

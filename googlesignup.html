@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up with Google – Blooms Residency</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0f1e 0%, #1a2540 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #f0c040;
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .google-btn-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .user-info {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      background: rgba(240,192,64,0.08);
+      border: 1px solid rgba(240,192,64,0.25);
+      border-radius: 10px;
+    }
+
+    .user-info img {
+      border-radius: 50%;
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      margin-bottom: 12px;
+      border: 3px solid #f0c040;
+    }
+
+    .user-info h3 { color: #fff; font-size: 16px; margin-bottom: 4px; }
+    .user-info p { color: rgba(255,255,255,0.6); font-size: 13px; margin: 0; }
+
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .back-link span { color: #f0c040; }
+    .back-link:hover span { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="brand">✦ Blooms Residency</div>
+
+  <div class="card">
+    <h2>Sign Up with Google</h2>
+    <p>Use your Google account to quickly create a profile.</p>
+
+    <div class="google-btn-wrapper">
+      <div id="g_id_onload"
+        data-client_id="YOUR_CLIENT_ID"
+        data-context="signup"
+        data-callback="handleCredentialResponse"
+        data-auto_prompt="false">
+      </div>
+      <div class="g_id_signin"
+        data-type="standard"
+        data-size="large"
+        data-theme="outline"
+        data-text="sign_in_with"
+        data-shape="rectangular"
+        data-logo_alignment="left">
+      </div>
+    </div>
+
+    <div class="user-info" id="user-info">
+      <img id="user-pic" src="" alt="Profile Picture">
+      <h3 id="user-name"></h3>
+      <p id="user-email"></p>
+    </div>
+
+    <a class="back-link" href="login.html">← Back to <span>Sign In</span></a>
+  </div>
+
+  <script>
+    function handleCredentialResponse(response) {
+      const payload = decodeJwtResponse(response.credential);
+      document.getElementById("user-pic").src = payload.picture;
+      document.getElementById("user-name").textContent = payload.name;
+      document.getElementById("user-email").textContent = payload.email;
+      document.getElementById("user-info").style.display = "block";
+    }
+
+    function decodeJwtResponse(token) {
+      const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(decodeURIComponent(atob(base64).split('').map(c =>
+        '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+      ).join('')));
+    }
+  </script>
+
+</body>
+</html>

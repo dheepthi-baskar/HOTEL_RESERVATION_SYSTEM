@@ -1,0 +1,161 @@
+<style>
+.navbar {
+  width: 100%;
+  background-color: #003366;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #f0c040;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white; /* Font color is strictly white */
+  font-weight: 500;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect remains clean with a slight fade background */
+.nav-links a:hover {
+  background-color: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #003366;
+  flex-direction: column;
+  padding: 20px 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.mobile-menu a {
+  text-decoration: none;
+  color: white; /* Mobile text is also strictly white */
+  padding: 15px 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: background-color 0.3s;
+}
+
+.mobile-menu a:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+  
+  .mobile-menu.active {
+    display: flex;
+  }
+}
+
+/* Add margin to body to account for fixed navbar */
+body {
+  margin-top: 80px !important;
+}
+</style>
+
+<nav class="navbar">
+  <a href="home.html" class="nav-brand">Blooms Residency</a>
+  
+  <ul class="nav-links">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="checkin.html">Check-In</a></li>
+    <li><a href="room.html">Rooms</a></li>
+    <li><a href="location.html">Locations</a></li>
+    <li><a href="payment.html">Payment</a></li>
+    <li><a href="digital-key.html">Digital Key</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="logout.html">Logout</a></li>
+  </ul>
+  
+  <div class="hamburger" onclick="toggleMobileMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="home.html">Home</a>
+    <a href="checkin.html">Check-In</a>
+    <a href="room.html">Room Details</a>
+    <a href="location.html">Locations</a>
+    <a href="payment.html">Payment</a>
+    <a href="digital-key.html">Digital Key</a>
+    <a href="cancel-booking.html">Cancel Booking</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="profile.html">My Profile</a>
+    <a href="logout.html">Logout</a>
+  </div>
+</nav>
+
+<script>
+function toggleMobileMenu() {
+  const mobileMenu = document.getElementById('mobileMenu');
+  mobileMenu.classList.toggle('active');
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(event) {
+  const mobileMenu = document.getElementById('mobileMenu');
+  const hamburger = document.querySelector('.hamburger');
+  
+  if (!mobileMenu.contains(event.target) && !hamburger.contains(event.target)) {
+    mobileMenu.classList.remove('active');
+  }
+});
+
+// Close mobile menu when window is resized to desktop
+window.addEventListener('resize', function() {
+  if (window.innerWidth > 768) {
+    document.getElementById('mobileMenu').classList.remove('active');
+  }
+});
+</script>
