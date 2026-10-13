@@ -104,12 +104,6 @@ HMS/
 
 ---
 
-## Screenshots
-
-> Add screenshots of your UI here.
-
----
-
 ## License
 
 This project is for educational purposes.
